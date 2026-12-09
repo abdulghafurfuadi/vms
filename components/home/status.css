@@ -1,0 +1,315 @@
+/* Status cards container */
+
+.home-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  width: 100%;
+  gap: 20px;
+
+  margin-bottom: 22px;
+}
+
+/* Individual status card */
+
+.home-status-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-width: 0;
+  min-height: 108px;
+
+  padding: 12px 18px 10px 20px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+
+  text-align: left;
+  overflow: hidden;
+
+  cursor: pointer;
+
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Card hover */
+
+.home-status-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.12);
+}
+
+/* Selected card */
+
+.home-status-selected {
+  border: 2px solid #2b4ba9;
+
+  box-shadow: 0 0 0 2px rgba(43, 75, 169, 0.12);
+}
+
+/* Status title */
+
+.home-status-title {
+  position: relative;
+  z-index: 1;
+
+  color: #475569;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Icon and number */
+
+.home-status-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  flex: 1;
+  gap: 14px;
+
+  margin-top: 4px;
+}
+
+/* Status icon */
+
+.home-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+}
+
+.home-status-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* Status number */
+
+.home-status-number {
+  font-size: 56px;
+  font-weight: 800;
+
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+/* Decorative waves */
+
+.home-status-decoration {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+/* Not Started */
+
+.home-status-gray {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f1f5f9 100%
+  );
+}
+
+.home-status-gray .home-status-number {
+  color: #1e293b;
+}
+
+.home-status-gray .home-status-icon {
+  color: #94a3b8;
+}
+
+.home-status-gray .home-status-wave-one {
+  fill: rgba(203, 213, 225, 0.55);
+}
+
+.home-status-gray .home-status-wave-two {
+  fill: rgba(148, 163, 184, 0.65);
+}
+
+/* In Progress */
+
+.home-status-blue {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #e8f4ff 100%
+  );
+
+  border-color: #dbeafe;
+}
+
+.home-status-blue .home-status-number {
+  color: #2b4ba9;
+}
+
+.home-status-blue .home-status-icon {
+  color: #38bdf8;
+}
+
+.home-status-blue .home-status-wave-one {
+  fill: rgba(147, 197, 253, 0.55);
+}
+
+.home-status-blue .home-status-wave-two {
+  fill: rgba(56, 189, 248, 0.68);
+}
+
+/* Pending Approval */
+
+.home-status-yellow {
+  background: linear-gradient(
+    135deg,
+    #fffdf5 0%,
+    #fef3c7 100%
+  );
+
+  border-color: #fef3c7;
+}
+
+.home-status-yellow .home-status-number {
+  color: #d97706;
+}
+
+.home-status-yellow .home-status-icon {
+  color: #f59e0b;
+}
+
+.home-status-yellow .home-status-wave-one {
+  fill: rgba(253, 224, 71, 0.48);
+}
+
+.home-status-yellow .home-status-wave-two {
+  fill: rgba(251, 191, 36, 0.72);
+}
+
+/* Returned for Amendment */
+
+.home-status-red {
+  background: linear-gradient(
+    135deg,
+    #fffbfb 0%,
+    #ffe4e6 100%
+  );
+
+  border-color: #ffe4e6;
+}
+
+.home-status-red .home-status-number {
+  color: #dc2626;
+}
+
+.home-status-red .home-status-icon {
+  color: #f43f5e;
+}
+
+.home-status-red .home-status-wave-one {
+  fill: rgba(253, 164, 175, 0.5);
+}
+
+.home-status-red .home-status-wave-two {
+  fill: rgba(248, 113, 113, 0.72);
+}
+
+/* Keyboard focus */
+
+.home-status-card:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1024px) {
+  .home-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .home-status-grid {
+    gap: 12px;
+  }
+
+  .home-status-card {
+    min-height: 105px;
+    padding: 12px;
+  }
+
+  .home-status-title {
+    font-size: 10px;
+  }
+
+  .home-status-content {
+    gap: 10px;
+  }
+
+  .home-status-icon,
+  .home-status-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .home-status-number {
+    font-size: 38px;
+  }
+}
+
+/* Small mobile layout */
+
+@media (max-width: 400px) {
+  .home-status-grid {
+    gap: 8px;
+  }
+
+  .home-status-card {
+    padding: 10px;
+  }
+
+  .home-status-title {
+    font-size: 9px;
+  }
+
+  .home-status-number {
+    font-size: 32px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-status-card {
+    transition: none;
+  }
+
+  .home-status-card:hover {
+    transform: none;
+  }
+}

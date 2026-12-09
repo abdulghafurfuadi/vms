@@ -1,0 +1,168 @@
+/* Welcome section */
+
+.home-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  gap: 20px;
+
+  padding: 26px 0 20px;
+}
+
+/* Welcome text */
+
+.home-welcome-text {
+  display:flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Welcome title */
+
+.home-welcome-title {
+  margin:0;
+
+  color: #111827;
+
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Welcome subtitle */
+
+.home-welcome-subtitle {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size : 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Create VPE button */
+
+.home-create-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 156px;
+    height: 42px;
+
+    padding: 0 14px;
+
+    background-color: #2b4ba9;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+    transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Button hover */
+
+.home-create-button:hover {
+  background-color: #223d8f;
+  transform: translateY(-1px);
+}
+
+/* Button active */
+
+.home-create-button:active {
+  transform: translateY(0);
+}
+
+/* Button icon */
+
+.home-create-button svg {
+  flex-shrink: 0;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1024px) {
+  .home-welcome {
+    padding: 24px 0 18px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+  .home-welcome {
+    gap: 12px;
+    padding: 22px 0 18px;
+  }
+
+  .home-welcome-title {
+    font-size: 21px;
+  }
+
+  .home-welcome-subtitle {
+    font-size: 12px;
+  }
+
+  .home-create-button {
+    min-width: auto;
+    height: 38px;
+
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+
+/* Small mobile layout */
+
+@media (max-width: 400px) {
+  .home-welcome {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .home-welcome-title {
+    font-size: 19px;
+  }
+
+  .home-welcome-subtitle {
+    font-size: 11px;
+  }
+
+  .home-create-button {
+    padding: 0 12px;
+    font-size: 11px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-create-button {
+    transition: none;
+  }
+
+  .home-create-button:hover {
+    transform: none;
+  }
+}

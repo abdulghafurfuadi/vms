@@ -1,15 +1,17 @@
 import type { VPE, VPEStatus } from "../types/vpe";
 
-// Sample statuses
+// VPE statuses
 const statuses: VPEStatus[] = [
   "Not Started",
   "In Progress",
+  "Pending Evaluation",
   "Pending Approval",
-  "Returned for Amendment",
+  "Return for Amendment",
   "Completed",
 ];
 
 // Sample vendors
+// Fictional vendor names
 const vendors = [
   "Amal Image Resources Sdn Bhd",
   "Vendor G Services",
@@ -19,26 +21,62 @@ const vendors = [
   "Vendor A Sdn. Bhd.",
   "Vendor H Supplies",
   "Vendor B Enterprise",
+  "Vendor F Engineering",
+  "Vendor J Logistics",
+  "Metro Infrastructure Services",
+  "Cahaya Technical Solutions",
+  "Pioneer Engineering Works",
+  "Maju Industrial Resources",
+  "Nusa Facility Management",
+  "Bina Highway Services",
+  "Apex Electrical Solutions",
+  "Rangkaian Civil Engineering",
+  "Sentral Maintenance Services",
+  "Meridian Equipment Supply",
 ];
 
 // Sample descriptions
+// Sample PO/LA descriptions
 const descriptions = [
   "Purchase of Pump",
-  "CCTV maintenance",
-  "Toll plaza canopy repair",
-  "Office cleaning services",
-  "Lamp post supply",
-  "Road resurfacing works",
-  "Slope protection works",
-  "Highway LED lighting upgrade",
+  "CCTV Maintenance",
+  "Toll Plaza Canopy Repair",
+  "Office Cleaning Services",
+  "Lamp Post Supply",
+  "Road Resurfacing Works",
+  "Slope Protection Works",
+  "Highway LED Lighting Upgrade",
+  "Generator Load Test",
+  "Traffic Barrier Supply",
+  "Drainage Maintenance",
+  "Road Signage Installation",
+  "Toll Booth HVAC Maintenance",
+  "Emergency Road Repair",
+  "Safety Barrier Replacement",
+  "Electrical Distribution Maintenance",
+  "Traffic Monitoring Equipment",
+  "Highway Landscaping Services",
+  "Pavement Condition Assessment",
+  "Bridge Inspection Services",
+  "Fire Protection System Maintenance",
+  "Road Marking Works",
+  "Toll Plaza Equipment Supply",
+  "Network Infrastructure Upgrade",
+  "Emergency Lighting Installation",
+  "Slope Stabilisation Works",
+  "Security System Maintenance",
+  "Highway Cleaning Services",
+  "Water Pump Maintenance",
+  "Structural Engineering Consultancy",
 ];
 
-// Sample pending actions
+// Pending actions
 const pendingActions: Record<VPEStatus, string | null> = {
   "Not Started": "Requestor Evaluation",
-  "In Progress": "PD / CMD Evaluation",
+  "In Progress": "Requestor Evaluation",
+  "Pending Evaluation": "PD/CMD Evaluation",
   "Pending Approval": "Requestor Approval",
-  "Returned for Amendment": "Requestor Amendment",
+  "Return for Amendment": "Requestor Amendment",
   "Completed": null,
 };
 
@@ -52,20 +90,60 @@ const responsibleUsers = [
   "Zulkifli Hashim",
 ];
 
-// Sample records
+// Scores covering all grading boundaries
+const testScores = [
+  100,
+  95,
+  90,
+  89,
+  85,
+  75,
+  70,
+  69,
+  65,
+  60,
+  55,
+  54,
+  50,
+  45,
+  40,
+  39,
+  35,
+  20,
+  10,
+  0,
+];
+
+// Generate sample records
 export const mockVPERecords: VPE[] = Array.from(
-  { length: 48 },
+  { length: 120   },
   (_, index) => {
-    const status = statuses[index % statuses.length];
+    // Every second record is completed for grading tests
+    const status: VPEStatus =
+      index % 2 === 0
+        ? "Completed"
+        : statuses[
+            Math.floor(index / 2) % (statuses.length - 1)
+          ];
+
+    // Give completed records different scores
+    const completedIndex = Math.floor(index / 2);
+
+    const score =
+      status === "Completed"
+        ? testScores[completedIndex % testScores.length]
+        : null;
 
     return {
       id: String(index + 1),
 
       poLaNo: `PO-2026-${String(400 - index).padStart(4, "0")}`,
 
-      description: descriptions[index % descriptions.length],
+      description:
+        descriptions[index % descriptions.length],
 
-      vendor: vendors[index % vendors.length],
+      vendor:
+        vendors[index % vendors.length],
 
       status,
 
@@ -74,14 +152,14 @@ export const mockVPERecords: VPE[] = Array.from(
       pendingActionBy:
         status === "Completed"
           ? null
-          : responsibleUsers[index % responsibleUsers.length],
+          : responsibleUsers[
+              index % responsibleUsers.length
+            ],
 
-      score:
-        status === "Completed"
-          ? [94, 82, 62, 46, 35][index % 5]
-          : null,
+      score,
 
       viewed: false,
+
       notificationsEnabled: false,
     };
   }

@@ -13,7 +13,7 @@
 
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 
-  transition: transform 0.25s ease-in-out;
+  transition: transform 0.15s ease-in-out;
 }
 
 /* Smart scrolling */

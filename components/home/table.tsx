@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import type { VPE, VPEStatus } from "../../types/vpe";
-import { vpeStatuses } from "../../types/vpe";
 
 import "../ui/table.css";
 import "./table.css";
@@ -22,12 +21,13 @@ type SortDirection = "asc" | "desc";
 type FilterType = "status" | "action" | null;
 type Grade = "A" | "B" | "C" | "D" | "E";
 
-// Temporary grading rules
+// Official VPE grading
 function getGrade(score: number): Grade {
   if (score >= 90) return "A";
-  if (score >= 75) return "B";
+  if (score >= 70) return "B";
   if (score >= 55) return "C";
   if (score >= 40) return "D";
+
   return "E";
 }
 
@@ -93,8 +93,9 @@ function Icon({ name }: { name: string }) {
 const statusClasses: Record<VPEStatus, string> = {
   "Not Started": "home-vpe-not-started",
   "In Progress": "home-vpe-in-progress",
+  "Pending Evaluation": "home-vpe-pending-evaluation",
   "Pending Approval": "home-vpe-pending",
-  "Returned for Amendment": "home-vpe-returned",
+  "Return for Amendment": "home-vpe-returned",
   "Completed": "home-vpe-completed",
 };
 
@@ -336,10 +337,18 @@ export default function Table({
     setOpenFilter(null);
   };
 
+  // Homepage filter options
+  const homeStatusOptions: VPEStatus[] = [
+    "Not Started",
+    "In Progress",
+    "Pending Approval",
+    "Return for Amendment",
+  ];
+
   // Filter options
   const options =
     openFilter === "status"
-      ? ["All Statuses", ...vpeStatuses]
+      ? ["All Statuses", ...homeStatusOptions]
       : openFilter === "action"
         ? ["All Actions", ...availableActions]
         : [];
@@ -475,7 +484,7 @@ export default function Table({
                   </td>
 
                   <td>
-                    {record.score === null ? (
+                    {record.status !== "Completed" || record.score === null ? (
                       "—"
                     ) : (
                       <span className="home-vpe-score">

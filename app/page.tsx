@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 
 import Welcome from "../components/home/welcome";
 import Status from "../components/home/status";
@@ -14,24 +15,41 @@ import type {
   VPECardStatus,
 } from "../types/vpe";
 
+// Homepage status card values
+const homeStatuses: VPECardStatus[] = [
+  "Not Started",
+  "In Progress",
+  "Pending Approval",
+  "Return for Amendment",
+];
+
+// Check whether a status belongs to the homepage cards
+function isHomeStatus(
+  status: VPEStatus
+): status is VPECardStatus {
+  return homeStatuses.some((item) => item === status);
+}
+
+// Homepage component
 export default function HomePage() {
-  const [records, setRecords] =
-    useState<VPE[]>(mockVPERecords);
+  const [records, setRecords] = useState<VPE[]>(
+    mockVPERecords
+  );
 
   const [selectedStatus, setSelectedStatus] =
     useState<VPEStatus | null>(null);
 
-  // Calculate status card counts
+  // Calculate homepage status counts
   const counts = useMemo(() => {
     const result: Record<VPECardStatus, number> = {
       "Not Started": 0,
       "In Progress": 0,
       "Pending Approval": 0,
-      "Returned for Amendment": 0,
+      "Return for Amendment": 0,
     };
 
     records.forEach((record) => {
-      if (record.status !== "Completed") {
+      if (isHomeStatus(record.status)) {
         result[record.status]++;
       }
     });
@@ -40,7 +58,10 @@ export default function HomePage() {
   }, [records]);
 
   // Update a VPE record
-  const updateVPE = (id: string, changes: Partial<VPE>) => {
+  const updateVPE = (
+    id: string,
+    changes: Partial<VPE>
+  ) => {
     setRecords((previous) =>
       previous.map((record) =>
         record.id === id
@@ -50,25 +71,49 @@ export default function HomePage() {
     );
   };
 
+  // Update selected status
+  const handleStatusChange = (
+    status: VPEStatus | null
+  ) => {
+    setSelectedStatus(status);
+  };
+
   return (
     <main className="home-page">
+
+      {/* Temporary VMD navigation */}
+      <div className="temp-navigation">
+        <Link
+          href="/vmd"
+          className="temp-vmd-button"
+        >
+          View VMD Dashboard →
+        </Link>
+      </div>
+
+      {/* Welcome section */}
       <Welcome userName="Aina" />
 
+      {/* Homepage status cards */}
       <Status
         counts={counts}
         selectedStatus={
-          selectedStatus === "Completed" ? null : selectedStatus
+          selectedStatus !== null &&
+          isHomeStatus(selectedStatus)
+            ? selectedStatus
+            : null
         }
-        onStatusChange={setSelectedStatus}
+        onStatusChange={handleStatusChange}
       />
 
+      {/* VPE table */}
       <Table
-        key={selectedStatus ?? "all"}
         data={records}
         selectedStatus={selectedStatus}
-        onStatusChange={setSelectedStatus}
+        onStatusChange={handleStatusChange}
         onUpdateVPE={updateVPE}
       />
+
     </main>
   );
 }

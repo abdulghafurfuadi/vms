@@ -1,0 +1,288 @@
+/* VMD status grid */
+
+.vmd-status-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  width: 100%;
+  gap: 13px;
+
+  margin-bottom: 24px;
+}
+
+/* Status card */
+
+.vmd-status-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-width: 0;
+  min-height: 102px;
+
+  padding: 12px 14px 10px 16px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+
+  text-align: left;
+  overflow: hidden;
+
+  cursor: pointer;
+
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Card hover */
+
+.vmd-status-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.12);
+}
+
+/* Selected card */
+
+.vmd-status-selected {
+  outline: 2px solid #2b4ba9;
+  outline-offset: 1px;
+}
+
+/* Status title */
+
+.vmd-status-title {
+  position: relative;
+  z-index: 1;
+
+  color: #475569;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+
+  white-space: nowrap;
+}
+
+/* Icon and number */
+
+.vmd-status-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  gap: 12px;
+
+  margin-top: 4px;
+}
+
+/* Status icon */
+
+.vmd-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+}
+
+/* Status number */
+
+.vmd-status-number {
+  font-size: 42px;
+  font-weight: 800;
+
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+/* Decorative waves */
+
+.vmd-status-decoration {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+/* Not Started */
+
+.vmd-status-gray {
+  background: linear-gradient(135deg, #ffffff, #f1f5f9);
+}
+
+.vmd-status-gray .vmd-status-number {
+  color: #1e293b;
+}
+
+.vmd-status-gray .vmd-status-icon {
+  color: #94a3b8;
+}
+
+.vmd-status-gray .vmd-wave-one {
+  fill: rgba(203, 213, 225, 0.55);
+}
+
+.vmd-status-gray .vmd-wave-two {
+  fill: rgba(148, 163, 184, 0.65);
+}
+
+/* In Progress */
+
+.vmd-status-blue {
+  background: linear-gradient(135deg, #ffffff, #e8f4ff);
+  border-color: #dbeafe;
+}
+
+.vmd-status-blue .vmd-status-number {
+  color: #2b4ba9;
+}
+
+.vmd-status-blue .vmd-status-icon {
+  color: #38bdf8;
+}
+
+.vmd-status-blue .vmd-wave-one {
+  fill: rgba(147, 197, 253, 0.55);
+}
+
+.vmd-status-blue .vmd-wave-two {
+  fill: rgba(56, 189, 248, 0.68);
+}
+
+/* Pending Evaluation and Approval */
+
+.vmd-status-yellow {
+  background: linear-gradient(135deg, #fffdf5, #fef3c7);
+  border-color: #fef3c7;
+}
+
+.vmd-status-yellow .vmd-status-number {
+  color: #d97706;
+}
+
+.vmd-status-yellow .vmd-status-icon {
+  color: #f59e0b;
+}
+
+.vmd-status-yellow .vmd-wave-one {
+  fill: rgba(253, 224, 71, 0.48);
+}
+
+.vmd-status-yellow .vmd-wave-two {
+  fill: rgba(251, 191, 36, 0.72);
+}
+
+/* Completed */
+
+.vmd-status-green {
+  background: linear-gradient(135deg, #f6fef9, #dcfce7);
+  border-color: #d1fae5;
+}
+
+.vmd-status-green .vmd-status-number {
+  color: #059669;
+}
+
+.vmd-status-green .vmd-status-icon {
+  color: #10b981;
+}
+
+.vmd-status-green .vmd-wave-one {
+  fill: rgba(134, 239, 172, 0.52);
+}
+
+.vmd-status-green .vmd-wave-two {
+  fill: rgba(0, 199, 92, 0.65);
+}
+
+/* Return for Amendment */
+
+.vmd-status-red {
+  background: linear-gradient(135deg, #fffbfb, #ffe4e6);
+  border-color: #ffe4e6;
+}
+
+.vmd-status-red .vmd-status-number {
+  color: #dc2626;
+}
+
+.vmd-status-red .vmd-status-icon {
+  color: #f43f5e;
+}
+
+.vmd-status-red .vmd-wave-one {
+  fill: rgba(253, 164, 175, 0.5);
+}
+
+.vmd-status-red .vmd-wave-two {
+  fill: rgba(248, 113, 113, 0.72);
+}
+
+/* Keyboard focus */
+
+.vmd-status-card:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1100px) {
+  .vmd-status-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .vmd-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .vmd-status-card {
+    min-height: 100px;
+    padding: 12px;
+  }
+
+  .vmd-status-title {
+    font-size: 9px;
+  }
+
+  .vmd-status-number {
+    font-size: 36px;
+  }
+
+  .vmd-status-content {
+    gap: 10px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .vmd-status-card {
+    transition: none;
+  }
+
+  .vmd-status-card:hover {
+    transform: none;
+  }
+}

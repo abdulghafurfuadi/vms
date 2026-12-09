@@ -86,7 +86,7 @@ const statusConfig: {
     color: "yellow",
   },
   {
-    title: "Returned for Amendment",
+    title: "Return for Amendment",
     label: "RETURNED FOR AMENDMENT",
     icon: "undo",
     color: "red",

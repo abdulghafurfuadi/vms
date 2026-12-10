@@ -8,6 +8,7 @@
 /* VMD table sizing */
 
 .vmd-table {
+  width: 100%;
   min-width: 1450px;
   table-layout: auto;
 }
@@ -58,19 +59,22 @@
   color: #1e3a8a;
 }
 
-/* VPE status */
+/* VPE status badge */
 
 .vmd-status-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
 
-  padding: 4px 9px;
+  max-width: 100%;
+  padding: 5px 9px;
 
   border: 1px solid transparent;
   border-radius: 7px;
 
   font-size: 10px;
   font-weight: 700;
+  line-height: 1.3;
 
   white-space: nowrap;
 }
@@ -80,6 +84,8 @@
 .vmd-pending-action {
   display: flex;
   flex-direction: column;
+
+  min-width: 0;
   gap: 3px;
 }
 
@@ -87,11 +93,13 @@
   color: #0f172a;
   font-size: 10px;
   font-weight: 700;
+  line-height: 1.3;
 }
 
 .vmd-pending-action span {
   color: #64748b;
   font-size: 9px;
+  line-height: 1.3;
 }
 
 /* Score */
@@ -168,10 +176,6 @@
 /* Responsive table */
 
 @media (max-width: 768px) {
-  .vmd-table {
-    min-width: 1450px;
-  }
-
   .vmd-table-section {
     margin-bottom: 10px;
   }
@@ -341,4 +345,46 @@
 .vmd-department-button.vmd-filter-active {
   background-color: #dbeafe;
   border-color: #2b4ba9;
+}
+
+/* VPE status column */
+
+.vmd-table th:nth-child(4),
+.vmd-table td:nth-child(4) {
+  min-width: 165px;
+  width: 165px;
+
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* Pending action column */
+
+.vmd-table th:nth-child(5),
+.vmd-table td:nth-child(5) {
+  min-width: 155px;
+
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* PIC columns */
+
+.vmd-table th:nth-child(6),
+.vmd-table td:nth-child(6),
+.vmd-table th:nth-child(7),
+.vmd-table td:nth-child(7),
+.vmd-table th:nth-child(8),
+.vmd-table td:nth-child(8),
+.vmd-table th:nth-child(9),
+.vmd-table td:nth-child(9) {
+  min-width: 115px;
+}
+
+/* Prevent overlapping */
+
+.vmd-table th,
+.vmd-table td {
+  box-sizing: border-box;
+  vertical-align: middle;
 }

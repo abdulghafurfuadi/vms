@@ -200,7 +200,7 @@ export default function Header({
             </Link>
 
           <div className="vms-header-title">
-            VENDOR PERFORMANCE EVALUATION
+            Vendor Performance Evaluation
           </div>
         </div>
 

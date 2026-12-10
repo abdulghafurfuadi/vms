@@ -88,8 +88,15 @@ function Icon({ name }: { name: string }) {
     </svg>
   );
 }
+// Homepage status filter options
+const homeStatusOptions: VPEStatus[] = [
+  "Not Started",
+  "In Progress",
+  "Pending Approval",
+  "Return for Amendment",
+];
 
-// Status badge classes
+// VPE status badge colours
 const statusClasses: Record<VPEStatus, string> = {
   "Not Started": "home-vpe-not-started",
   "In Progress": "home-vpe-in-progress",
@@ -98,6 +105,7 @@ const statusClasses: Record<VPEStatus, string> = {
   "Return for Amendment": "home-vpe-returned",
   "Completed": "home-vpe-completed",
 };
+
 
 // Main 
 export default function Table({
@@ -228,11 +236,14 @@ export default function Table({
       if (bValue === null) return -1;
 
       const comparison =
-        typeof aValue === "number" && typeof bValue === "number"
+        typeof aValue === "number" &&
+        typeof bValue === "number"
           ? aValue - bValue
-          : String(aValue).localeCompare(String(bValue), undefined, {
-              numeric: true,
-            });
+          : String(aValue).localeCompare(
+              String(bValue),
+              undefined,
+              { numeric: true }
+            );
 
       return sortDirection === "asc"
         ? comparison
@@ -240,13 +251,21 @@ export default function Table({
     });
 
     return result;
-  }, [data, selectedStatus, actionFilter, sortKey, sortDirection]);
+  }, [
+    data,
+    selectedStatus,
+    actionFilter,
+    sortKey,
+    sortDirection,
+  ]);
 
   // Pagination
   const totalPages = Math.max(
     1,
     Math.ceil(filteredRecords.length / rowsPerPage)
   );
+
+  
 
   const currentPage = Math.min(page, totalPages);
   const startIndex = (currentPage - 1) * rowsPerPage;
@@ -255,6 +274,69 @@ export default function Table({
     startIndex,
     startIndex + rowsPerPage
   );
+
+  // Generate compact pagination
+  const getPageNumbers = (): (number | string)[] => {
+    if (totalPages <= 5) {
+      return Array.from(
+        { length: totalPages },
+        (_, index) => index + 1
+      );
+    }
+
+  const pages = new Set<number>();
+
+  pages.add(1);
+  pages.add(totalPages);
+
+  // Show nearby pages
+  for (
+    let pageNumber = Math.max(1, currentPage - 1);
+    pageNumber <= Math.min(totalPages, currentPage + 1);
+    pageNumber++
+  ) {
+    pages.add(pageNumber);
+  }
+
+  // Show first four pages when near the beginning
+  if (currentPage <= 3) {
+    for (let pageNumber = 1; pageNumber <= 4; pageNumber++) {
+      pages.add(pageNumber);
+    }
+  }
+
+  // Show last four pages when near the end
+  if (currentPage >= totalPages - 2) {
+    for (
+      let pageNumber = totalPages - 3;
+      pageNumber <= totalPages;
+      pageNumber++
+    ) {
+      pages.add(pageNumber);
+    }
+  }
+
+  const sortedPages = [...pages].sort((a, b) => a - b);
+
+  const result: (number | string)[] = [];
+
+  sortedPages.forEach((pageNumber, index) => {
+    if (index > 0) {
+      const previousPage = sortedPages[index - 1];
+      const gap = pageNumber - previousPage;
+
+      if (gap === 2) {
+        result.push(previousPage + 1);
+      } else if (gap > 2) {
+        result.push("...");
+      }
+    }
+
+    result.push(pageNumber);
+  });
+
+  return result;
+};
 
   const changeStatus = (status: VPEStatus | null) => {
     setActionFilter("");
@@ -566,19 +648,25 @@ export default function Table({
 
         {/* Pagination */}
         <div className="vms-table-pagination">
+
+          {/* Left: Record count */}
           <div>
             Showing{" "}
             <strong>
-              {filteredRecords.length === 0 ? 0 : startIndex + 1}–
+              {filteredRecords.length === 0 ? 0 : startIndex + 1}
+              {"–"}
               {Math.min(
                 startIndex + rowsPerPage,
                 filteredRecords.length
               )}
-            </strong>{" "}
-            of <strong>{filteredRecords.length}</strong>
+            </strong>
+            {" "}of{" "}
+            <strong>{filteredRecords.length}</strong>
           </div>
 
+          {/* Middle: Page navigation */}
           <div className="vms-pagination-buttons">
+
             <button
               type="button"
               disabled={currentPage === 1}
@@ -587,55 +675,67 @@ export default function Table({
               ‹ Prev
             </button>
 
-            {Array.from(
-              { length: totalPages },
-              (_, index) => index + 1
-            ).map((pageNumber) => (
-              <button
-                key={pageNumber}
-                type="button"
-                className={
-                  currentPage === pageNumber ? "active" : ""
-                }
-                aria-current={
-                  currentPage === pageNumber ? "page" : undefined
-                }
-                onClick={() => setPage(pageNumber)}
-              >
-                {pageNumber}
-              </button>
-            ))}
+            {getPageNumbers().map((pageNumber, index) =>
+              typeof pageNumber === "string" ? (
+                <span
+                  key={`ellipsis-${index}`}
+                  className="vms-pagination-ellipsis"
+                  aria-hidden="true"
+                >
+                  ...
+                </span>
+              ) : (
+                <button
+                  key={pageNumber}
+                  type="button"
+                  className={
+                    currentPage === pageNumber ? "active" : ""
+                  }
+                  aria-current={
+                    currentPage === pageNumber ? "page" : undefined
+                  }
+                  aria-label={`Go to page ${pageNumber}`}
+                  onClick={() => setPage(pageNumber)}
+                >
+                  {pageNumber}
+                </button>
+              )
+            )}
 
-            <button
-              type="button"
-              disabled={currentPage === totalPages}
-              onClick={() => setPage(currentPage + 1)}
-            >
-              Next ›
-            </button>
-          </div>
+    <button
+      type="button"
+      disabled={currentPage === totalPages}
+      onClick={() => setPage(currentPage + 1)}
+    >
+      Next ›
+    </button>
 
-          <label className="vms-rows-selector">
-            Rows per page:
+  </div>
 
-            <select
-              value={rowsPerPage}
-              onChange={(event) => {
-                setRowsPerPage(
-                  Number(event.target.value) as 10 | 15 | 25 | 50
-                );
-                setPage(1);
-              }}
-            >
-              {[10, 15, 25, 50].map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </label>
+  {/* Right: Rows per page */}
+  <label className="vms-rows-selector">
+    Rows per page:
+
+    <select
+      value={rowsPerPage}
+      onChange={(event) => {
+        setRowsPerPage(
+          Number(event.target.value) as 10 | 15 | 25 | 50
+        );
+
+        setPage(1);
+      }}
+    >
+      {[10, 15, 25, 50].map((value) => (
+        <option key={value} value={value}>
+          {value}
+        </option>
+      ))}
+    </select>
+  </label>
+
         </div>
-      </div>
+            </div>
 
       {/* Placeholder message */}
       {message && (

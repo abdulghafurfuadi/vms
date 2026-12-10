@@ -1,7 +1,7 @@
 "use client";
 
 import "./status.css";
-import type { VPECardStatus } from "../../types/vpe";
+import type { VPECardStatus } from "../types/vpe";
 // Status card properties
 interface StatusProps {
   counts: Record<VPECardStatus, number>;

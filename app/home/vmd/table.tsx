@@ -347,6 +347,19 @@ const toggleFilter = (
       <div className="vms-table-container">
         <div className="vms-table-wrapper">
           <table className="vms-table vmd-table">
+            <colgroup>
+            <col style={{ width: "108px" }} />
+            <col style={{ width: "130px" }} />
+            <col style={{ width: "116px" }} />
+            <col style={{ width: "144px" }} />
+            <col style={{ width: "124px" }} />
+            <col style={{ width: "86px" }} />
+            <col style={{ width: "92px" }} />
+            <col style={{ width: "88px" }} />
+            <col style={{ width: "94px" }} />
+            <col style={{ width: "82px" }} />
+            <col style={{ width: "52px" }} />
+          </colgroup>
             <thead>
               <tr>
                 <th>

@@ -192,16 +192,39 @@
   background-color: #eff6ff;
   border-color: #2b4ba9;
 }
-.vms-pagination-buttons button.active {
+
+.vms-pagination-buttons button.active,
+.vms-pagination-buttons button.active:hover {
   background-color: #2b4ba9;
   color: #ffffff;
   border-color: #2b4ba9;
   font-weight: 700;
+  cursor: default;
 }
 
 .vms-pagination-buttons button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* Pagination ellipsis */
+
+.vms-pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 24px;
+  height: 30px;
+
+  padding: 0 4px;
+
+  color: #64748b;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  user-select: none;
 }
 
 /* Rows per page */

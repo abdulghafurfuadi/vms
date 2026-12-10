@@ -3,9 +3,9 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-import Overview from "../../components/vmd/overview";
-import VMDStatus from "../../components/vmd/status";
-import VMDTable from "../../components/vmd/table";
+import Overview from "./overview";
+import VMDStatus from "./status";
+import VMDTable from "./table";
 
 import { mockVMDRecords } from "../../mocks/vmd.mock";
 

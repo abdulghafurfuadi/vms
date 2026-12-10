@@ -3,17 +3,17 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-import Welcome from "../components/home/welcome";
-import Status from "../components/home/status";
-import Table from "../components/home/table";
+import Welcome from "./welcome";
+import Status from "../requestor/status";
+import Table from "./table";
 
-import { mockVPERecords } from "../mocks/vpe.mock";
+import { mockVPERecords } from "../../mocks/vpe.mock";
 
 import type {
   VPE,
   VPEStatus,
   VPECardStatus,
-} from "../types/vpe";
+} from "../../types/vpe";
 
 // Homepage status card values
 const homeStatuses: VPECardStatus[] = [
@@ -47,6 +47,7 @@ export default function HomePage() {
       "Pending Approval": 0,
       "Return for Amendment": 0,
     };
+    
 
     records.forEach((record) => {
       if (isHomeStatus(record.status)) {
@@ -56,7 +57,13 @@ export default function HomePage() {
 
     return result;
   }, [records]);
+// Homepage records
 
+const homeRecords = useMemo(() => {
+  return records.filter((record) =>
+    isHomeStatus(record.status)
+  );
+}, [records]);
   // Update a VPE record
   const updateVPE = (
     id: string,
@@ -92,7 +99,7 @@ export default function HomePage() {
       </div>
 
       {/* Welcome section */}
-      <Welcome userName="Aina" />
+      <Welcome userName="User" />
 
       {/* Homepage status cards */}
       <Status
@@ -108,7 +115,7 @@ export default function HomePage() {
 
       {/* VPE table */}
       <Table
-        data={records}
+        data={homeRecords}
         selectedStatus={selectedStatus}
         onStatusChange={handleStatusChange}
         onUpdateVPE={updateVPE}

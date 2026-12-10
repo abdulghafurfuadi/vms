@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
-import Header from "../components/header/header";
-import Footer from "../components/footer/footer";
+import Header from "./header/header";
+import Footer from "./footer/footer";
 
 import "./globals.css";
 

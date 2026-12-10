@@ -118,13 +118,6 @@ export default function VMDPage() {
   return (
     <main className="vmd-page">
 
-      {/* Temporary navigation */}
-      <div className="temp-navigation">
-        <Link href="/home/requestor" className="temp-vmd-button">
-          ← Back to Requestor Homepage
-        </Link>
-      </div>
-
       {/* VMD overview */}
       <Overview onExport={handleExport} />
 

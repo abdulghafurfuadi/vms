@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-import Welcome from "./welcome";
+import Welcome from "./overview";
 import Status from "./status";
 import Table from "./table";
 
@@ -87,13 +87,6 @@ const homeRecords = useMemo(() => {
 
   return (
     <main className="home-page">
-
-      {/* Temporary VMD navigation */}
-      <div className="temp-navigation">
-        <Link href="/home/vmd" className="temp-vmd-button">
-            View VMD Dashboard →
-        </Link>
-      </div>
 
       {/* Welcome section */}
       <Welcome userName="User" />

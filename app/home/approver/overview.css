@@ -1,0 +1,120 @@
+/* Approver overview */
+
+.approver-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  gap: 20px;
+
+  padding: 24px 0 20px;
+}
+
+/* Overview text */
+
+.approver-overview-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+/* Welcome title */
+
+.approver-overview-title {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Subtitle */
+
+.approver-overview-subtitle {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Export button */
+
+.approver-export-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-width: 164px;
+  height: 40px;
+
+  padding: 0 14px;
+
+  background-color: #00a875;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 12.5px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+  transition: background-color 0.2s ease;
+}
+
+/* Button hover */
+
+.approver-export-button:hover:not(:disabled) {
+  background-color: #008f64;
+}
+
+/* Disabled button */
+
+.approver-export-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Keyboard focus */
+
+.approver-export-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .approver-overview {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .approver-overview-title {
+    font-size: 21px;
+  }
+
+  .approver-overview-subtitle {
+    font-size: 12px;
+  }
+
+  .approver-export-button {
+    align-self: flex-end;
+  }
+}

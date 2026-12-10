@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
-import Header from "./header/header";
-import Footer from "./footer/footer";
-
+import Shell from "./shell/shell";
 import "./globals.css";
 
 // Inter font
@@ -28,13 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="vms-layout">
-        <Header />
-
-        <div className="vms-page-content">
-          {children}
-        </div>
-
-        <Footer />
+        <Shell>{children}</Shell>
       </body>
     </html>
   );

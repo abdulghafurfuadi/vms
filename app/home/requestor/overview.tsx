@@ -1,6 +1,6 @@
 "use client";
 
-import "./welcome.css";
+import "./overview.css";
 
 // Welcome component properties
 interface WelcomeProps {

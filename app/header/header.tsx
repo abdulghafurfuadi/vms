@@ -6,13 +6,13 @@ import Image from "next/image";
 import "./header.css";
 
 // Header properties
-// Header properties
 interface HeaderProps {
   userInitials?: string;
   notificationCount?: number;
   onSearch?: (keyword: string) => void;
   onNotificationClick?: () => void;
   onMenuClick?: () => void;
+  isMenuOpen?: boolean;
 }
 
 // Search icon
@@ -82,7 +82,9 @@ export default function Header({
   onSearch,
   onNotificationClick,
   onMenuClick,
+  isMenuOpen = false,
 }: HeaderProps) {
+
   // Header visibility
   const [isVisible, setIsVisible] = useState(true);
 
@@ -174,16 +176,22 @@ export default function Header({
       }`}
     >
       <div className="vms-header-content">
+        
         {/* Hamburger menu */}
-        <button
-        type="button"
-        className="vms-menu-button"
-        aria-label="Open navigation menu"
-        onClick={onMenuClick}
-        >
-        <MenuIcon />
-        </button>
+
+          <button
+              type="button"
+              className="vms-menu-button"
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="vms-navigation"
+              onClick={onMenuClick}
+            >
+              <MenuIcon />
+          </button>
+
         {/* Logo and system name */}
+        
         <div className="vms-header-brand">
           <Link
             href="/"

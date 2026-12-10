@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 
 import Welcome from "./welcome";
-import Status from "../requestor/status";
+import Status from "./status";
 import Table from "./table";
 
 import { mockVPERecords } from "../../mocks/vpe.mock";
@@ -90,11 +90,8 @@ const homeRecords = useMemo(() => {
 
       {/* Temporary VMD navigation */}
       <div className="temp-navigation">
-        <Link
-          href="/vmd"
-          className="temp-vmd-button"
-        >
-          View VMD Dashboard →
+        <Link href="/home/vmd" className="temp-vmd-button">
+            View VMD Dashboard →
         </Link>
       </div>
 

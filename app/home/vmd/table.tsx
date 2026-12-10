@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import type { VMDRecord } from "../../types/vmd";
 import type { VPEStatus } from "../../types/vpe";
 
-import "../ui/table.css";
+import "../../ui/table.css";
 import "./table.css";
 
 // Table properties

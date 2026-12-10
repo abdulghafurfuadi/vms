@@ -12,11 +12,14 @@
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
 }
 
-/* Horizontal scrolling */
+/* Table scrolling */
 
 .vms-table-wrapper {
   width: 100%;
+  max-width: 100%;
+
   overflow-x: auto;
+  overscroll-behavior-x: contain;
 }
 
 /* Shared table */

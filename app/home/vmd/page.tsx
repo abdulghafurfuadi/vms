@@ -120,8 +120,8 @@ export default function VMDPage() {
 
       {/* Temporary navigation */}
       <div className="temp-navigation">
-        <Link href="/" className="temp-vmd-button">
-          ← Back to Homepage
+        <Link href="/home/requestor" className="temp-vmd-button">
+          ← Back to Requestor Homepage
         </Link>
       </div>
 

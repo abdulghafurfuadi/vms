@@ -170,110 +170,109 @@ export default function Header({
   };
 
   return (
-    <header
-      className={`vms-header ${
-        isVisible ? "vms-header-visible" : "vms-header-hidden"
-      }`}
-    >
-      <div className="vms-header-content">
-        
-        {/* Hamburger menu */}
+      <header
+        className={`vms-header ${
+          isVisible ? "vms-header-visible" : "vms-header-hidden"
+        }`}
+      >
+        <div className="vms-header-content">
 
+          {/* Hamburger menu */}
           <button
-              type="button"
-              className="vms-menu-button"
-              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={isMenuOpen}
-              aria-controls="vms-navigation"
-              onClick={onMenuClick}
-            >
-              <MenuIcon />
+            type="button"
+            className="vms-menu-button"
+            aria-label={
+              isMenuOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+            }
+            aria-expanded={isMenuOpen}
+            aria-controls="vms-navigation"
+            onClick={onMenuClick}
+          >
+            <MenuIcon />
           </button>
 
-        {/* Logo and system name */}
-        
-        <div className="vms-header-brand">
-          <Link
-            href="/"
-            className="vms-header-logo"
-            aria-label="Go to VMS Main Page"
+          {/* Logo and system title */}
+          <div className="vms-header-brand">
+            <Link
+              href="/"
+              className="vms-header-logo"
+              aria-label="Go to VMS Main Page"
             >
-            <Image
+              <Image
                 src="/logo.png"
                 alt="Prolintas VMS Logo"
                 width={120}
                 height={56}
                 priority
-            />
+              />
             </Link>
 
-          <div className="vms-header-title">
-            Vendor Performance Evaluation
+            <div className="vms-header-title">
+              Vendor Performance Evaluation
+            </div>
           </div>
-        </div>
 
-        {/* Global search */}
-        <div className="vms-header-search">
-          <SearchIcon />
+          {/* Global search */}
+          <div className="vms-header-search">
+            <SearchIcon />
 
-          <input
-            type="search"
-            placeholder="Search keyword..."
-            aria-label="Search across VMS"
-            value={searchKeyword}
-            onChange={handleSearchChange}
-          />
-        </div>
+            <input
+              type="search"
+              placeholder="Search by keyword..."
+              aria-label="Search across VMS"
+              value={searchKeyword}
+              onChange={handleSearchChange}
+            />
+          </div>
 
-        {/* Notification and profile controls */}
-        <div className="vms-header-actions">
+          {/* Notification and profile */}
+          <div className="vms-header-actions">
 
-          {/* Notification button */}
-          <button
-            type="button"
-            className="vms-notification-button"
-            aria-label={`Notifications, ${notificationCount} unread`}
-            onClick={onNotificationClick}
-          >
-            <NotificationIcon />
-
-            {notificationCount > 0 && (
-              <span className="vms-notification-count">
-                {notificationCount > 99
-                  ? "99+"
-                  : notificationCount}
-              </span>
-            )}
-          </button>
-
-          {/* User profile */}
-          <div
-            className="vms-profile-container"
-            ref={profileRef}
-          >
             <button
               type="button"
-              className="vms-profile-button"
-              aria-label="User profile"
-              aria-expanded={isProfileOpen}
-              onClick={() =>
-                setIsProfileOpen((previous) => !previous)
-              }
+              className="vms-notification-button"
+              aria-label={`Notifications, ${notificationCount} unread`}
+              onClick={onNotificationClick}
             >
-              {userInitials}
+              <NotificationIcon />
+
+              {notificationCount > 0 && (
+                <span className="vms-notification-count">
+                  {notificationCount > 99
+                    ? "99+"
+                    : notificationCount}
+                </span>
+              )}
             </button>
 
-            {/* Profile dropdown */}
-            {isProfileOpen && (
-              <div className="vms-profile-dropdown">
-                <strong>User Profile</strong>
-                <p>Account settings coming soon.</p>
-              </div>
-            )}
-          </div>
+            <div
+              className="vms-profile-container"
+              ref={profileRef}
+            >
+              <button
+                type="button"
+                className="vms-profile-button"
+                aria-label="User profile"
+                aria-expanded={isProfileOpen}
+                onClick={() =>
+                  setIsProfileOpen((previous) => !previous)
+                }
+              >
+                {userInitials}
+              </button>
 
+              {isProfileOpen && (
+                <div className="vms-profile-dropdown">
+                  <strong>User Profile</strong>
+                  <p>Account settings coming soon.</p>
+                </div>
+              )}
+            </div>
+
+          </div>
         </div>
-      </div>
-    </header>
-  );
+      </header>
+    );
 }

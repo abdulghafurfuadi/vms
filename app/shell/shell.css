@@ -1,0 +1,31 @@
+/* Main shell */
+
+.vms-shell {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+/* Shell body */
+
+.vms-shell-body {
+  display: flex;
+  align-items: stretch;
+
+  min-height: calc(100vh - 88px);
+}
+
+/* Main content */
+
+.vms-shell-content {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+  .vms-shell-body {
+    min-height: calc(100vh - 112px);
+  }
+}

@@ -1,128 +1,103 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import "./sidebar.css";
 
-// Sidebar properties
 interface SidebarProps {
   isOpen: boolean;
-  onClose: () => void;
 }
 
-// Navigation links
-const navigation = [
+const navigationItems = [
   {
     label: "Requestor Dashboard",
     href: "/home/requestor",
-  },
-  {
-    label: "Approver Dashboard",
-    href: "/home/approver",
+    icon: "home",
   },
   {
     label: "VMD Dashboard",
     href: "/home/vmd",
+    icon: "dashboard",
+  },
+  {
+    label: "Approver Dashboard",
+    href: "/home/approver",
+    icon: "approval",
   },
 ];
 
-// Sidebar component
-export default function Sidebar({
-  isOpen,
-  onClose,
-}: SidebarProps) {
-  const pathname = usePathname();
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
+// Navigation icons
+function NavigationIcon({ name }: { name: string }) {
+  if (name === "home") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z" />
+        <path d="M9 21v-7h6v7" />
+      </svg>
+    );
+  }
 
-  // Close sidebar with Escape
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, [isOpen, onClose]);
-
-  // Focus the close button
-  useEffect(() => {
-    if (isOpen) {
-      closeButtonRef.current?.focus();
-    }
-  }, [isOpen]);
+  if (name === "dashboard") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </svg>
+    );
+  }
 
   return (
-    <>
-      {/* Sidebar overlay */}
-      {isOpen && (
-        <button
-          type="button"
-          className="vms-sidebar-overlay"
-          aria-label="Close navigation"
-          onClick={onClose}
-        />
-      )}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 12l2 2 4-4" />
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+    </svg>
+  );
+}
 
-      {/* Sidebar navigation */}
-      <aside
-        id="vms-navigation"
-        className={`vms-sidebar ${
-          isOpen ? "vms-sidebar-open" : ""
-        }`}
-        aria-label="VMS navigation"
-        aria-hidden={!isOpen}
-        inert={!isOpen}
-      >
-        <div className="vms-sidebar-header">
-          <div>
-            <h2>VMS Navigation</h2>
-            <p>Vendor Performance Evaluation</p>
-          </div>
+// Shared sidebar
+export default function Sidebar({ isOpen }: SidebarProps) {
+  const pathname = usePathname();
 
-          <button
-            ref={closeButtonRef}
-            type="button"
-            className="vms-sidebar-close"
-            aria-label="Close menu"
-            onClick={onClose}
-          >
-            ×
-          </button>
-        </div>
+  return (
+    <aside
+      id="vms-navigation"
+      className={`vms-sidebar ${
+        isOpen ? "vms-sidebar-expanded" : "vms-sidebar-collapsed"
+      }`}
+    >
+      <nav aria-label="Main navigation">
 
-        <nav className="vms-sidebar-links">
-          {navigation.map((item) => {
-            const isActive = pathname === item.href;
+        {navigationItems.map((item) => {
+          const isActive =
+            pathname === item.href ||
+            (item.href !== "/home" &&
+              pathname.startsWith(`${item.href}/`));
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`vms-sidebar-link ${
-                  isActive ? "vms-sidebar-link-active" : ""
-                }`}
-                aria-current={isActive ? "page" : undefined}
-                onClick={onClose}
-              >
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`vms-sidebar-link ${
+                isActive ? "vms-sidebar-link-active" : ""
+              }`}
+              title={!isOpen ? item.label : undefined}
+              aria-label={item.label}
+              aria-current={isActive ? "page" : undefined}
+            >
+              <NavigationIcon name={item.icon} />
+
+              <span className="vms-sidebar-label">
                 {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="vms-sidebar-footer">
-          <span>PROLINTAS VMS</span>
-          <small>Phase 1: VPE Module</small>
-        </div>
-      </aside>
-    </>
+              </span>
+            </Link>
+          );
+        })}
+      </nav>
+    </aside>
   );
 }

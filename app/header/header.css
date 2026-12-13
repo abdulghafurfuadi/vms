@@ -1,4 +1,4 @@
-/* /* Main header */
+/* Main header */
 
 .vms-header {
   position: sticky;
@@ -8,22 +8,10 @@
   width: 100%;
   height: 88px;
 
-  background: #2b4ba9;
+  background-color: #2b4ba9;
   border-bottom: 3px solid #00c75c;
 
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
-
-  transition: transform 0.15s ease-in-out;
-}
-
-/* Smart scrolling */
-
-.vms-header-visible {
-  transform: translateY(0);
-}
-
-.vms-header-hidden {
-  transform: translateY(-110%);
 }
 
 /* Header layout */
@@ -32,10 +20,10 @@
   position: relative;
 
   width: 100%;
-  max-width: 1280px;
+  max-width: none;
   height: 85px;
 
-  margin: 0 auto;
+  margin: 0;
 }
 
 /* Hamburger menu */
@@ -43,7 +31,7 @@
 .vms-menu-button {
   position: absolute;
 
-  left: 16px;
+  left: 12px;
   top: 24px;
 
   display: flex;
@@ -70,7 +58,7 @@
   background: #172e6e;
 }
 
-/* Brand container */
+/* Logo and title container */
 
 .vms-header-brand {
   position: absolute;
@@ -82,6 +70,8 @@
   align-items: center;
 
   gap: 12px;
+
+  min-width: 0;
 }
 
 /* Logo */
@@ -126,58 +116,87 @@
 
 .vms-header-search {
   position: absolute;
-
   left: 520px;
   top: 25px;
+  transform: none;
 
   display: flex;
+  flex-direction: row;
   align-items: center;
+  justify-content: flex-start;
 
-  width: 490px;
+  width: min(490px, calc(100vw - 790px));
+  max-width: none;
   height: 38px;
 
-  gap: 7px;
+  gap: 8px;
   padding: 0 14px;
 
-  background: #223d8f;
+  box-sizing: border-box;
+
+  background-color: #223d8f;
   color: #dbeafe;
 
   border: 1px solid #4f6fd1;
-  border-radius: 99px;
+  border-radius: 999px;
 }
 
-.vms-header-search:focus-within {
-  border-color: #ffffff;
-}
+/* Search icon */
 
 .vms-header-search svg {
-  width: 14px;
-  height: 14px;
+  display: block;
+
+  width: 16px;
+  height: 16px;
+
+  min-width: 16px;
+  min-height: 16px;
 
   flex-shrink: 0;
+
+  color: #dbeafe;
 }
 
 /* Search input */
 
 .vms-header-search input {
+  display: block;
+
+  flex: 1;
   width: 100%;
   min-width: 0;
   height: 100%;
 
+  margin: 0;
   padding: 0;
 
   background: transparent;
   color: #ffffff;
 
   border: none;
+  border-radius: 0;
   outline: none;
+  box-shadow: none;
 
   font-family: inherit;
   font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+
+  appearance: none;
 }
+
+/* Search placeholder */
 
 .vms-header-search input::placeholder {
   color: #dbeafe;
+  opacity: 1;
+}
+
+/* Search focus */
+
+.vms-header-search:focus-within {
+  border-color: #ffffff;
 }
 
 /* Header actions */
@@ -186,7 +205,12 @@
   position: absolute;
 
   top: 24px;
-  right: 42px;
+  right: 32px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
 
   display: flex;
   align-items: center;
@@ -379,8 +403,11 @@
   }
 
   .vms-header-search {
+    position: static;
+    transform: none;
+
     width: 100%;
-    min-width: 0;
+    max-width: none;
   }
 
   .vms-header-actions {
@@ -431,7 +458,11 @@
   }
 
   .vms-header-search {
+    position: static;
+    transform: none;
+
     width: 100%;
+    max-width: none;
     min-width: 0;
 
     padding: 0 10px;
@@ -453,8 +484,7 @@
 
 @media (max-width: 768px) {
   .vms-header {
-    height: auto;
-    min-height: 112px;
+    height: 112px;
   }
 
   .vms-header-content {
@@ -465,7 +495,9 @@
       minmax(0, 1fr)
       80px;
 
-    grid-template-rows: 48px 38px;
+    grid-template-rows:
+      48px
+      38px;
 
     align-items: center;
 
@@ -473,7 +505,7 @@
     row-gap: 8px;
 
     height: auto;
-    padding: 10px 16px 12px;
+    padding: 10px 16px 12px 10px;
   }
 
   .vms-menu-button,
@@ -489,14 +521,12 @@
 
     width: 36px;
     height: 36px;
+    min-width: 36px;
   }
 
   .vms-header-brand {
     grid-column: 2;
     grid-row: 1;
-
-    display: flex;
-    align-items: center;
 
     min-width: 0;
     gap: 8px;
@@ -520,7 +550,6 @@
     grid-row: 1;
 
     justify-content: flex-end;
-
     gap: 8px;
   }
 
@@ -528,15 +557,17 @@
   .vms-profile-button {
     width: 36px;
     height: 36px;
-
-    flex-shrink: 0;
   }
 
   .vms-header-search {
+    position: static;
+    transform: none;
+
     grid-column: 1 / -1;
     grid-row: 2;
 
     width: 100%;
+    max-width: none;
     height: 38px;
   }
 }
@@ -551,13 +582,18 @@
       72px;
 
     column-gap: 7px;
-
     padding: 10px 12px 12px;
   }
 
   .vms-menu-button {
     width: 34px;
     height: 34px;
+    min-width: 34px;
+  }
+
+  .vms-menu-button svg {
+    width: 21px;
+    height: 21px;
   }
 
   .vms-header-logo {
@@ -584,61 +620,7 @@
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .vms-header,
   .vms-menu-button {
     transition: none;
-  }
-}
-
-/* Hamburger menu button */
-
-.vms-menu-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-
-  padding: 0;
-
-  background-color: #1e3a8a;
-  color: #ffffff;
-
-  border: 1px solid #4f6fd1;
-  border-radius: 8px;
-
-  cursor: pointer;
-  flex-shrink: 0;
-
-  transition: background-color 0.2s ease;
-}
-
-/* Hamburger hover */
-
-.vms-menu-button:hover {
-  background-color: #172e6e;
-}
-
-/* Hamburger focus */
-
-.vms-menu-button:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 3px;
-}
-
-/* Mobile hamburger */
-
-@media (max-width: 400px) {
-  .vms-menu-button {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-  }
-
-  .vms-menu-button svg {
-    width: 21px;
-    height: 21px;
   }
 }

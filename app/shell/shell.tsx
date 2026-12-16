@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 
 import Header from "../header/header";
 import Sidebar from "../sidebar/sidebar";
@@ -28,7 +28,9 @@ export default function Shell({ children }: ShellProps) {
       />
 
       <div className="vms-shell-body">
-        <Sidebar isOpen={isMenuOpen} />
+          <Suspense fallback={null}>
+            <Sidebar isOpen={isMenuOpen} />
+          </Suspense>
 
         <div className="vms-shell-content">
           {children}

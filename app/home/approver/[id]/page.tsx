@@ -1,6 +1,5 @@
 "use client";
-
-import { useState } from "react";
+import { Suspense ,useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
 import { mockApproverRecords } from "../../../mocks/approver.mock";
@@ -10,7 +9,7 @@ import "./approval.css";
 type ApprovalAction = "approve" | "return" | null;
 
 // Approval page
-export default function ApprovalPage() {
+function ApprovalPageContent() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
 
@@ -349,5 +348,22 @@ export default function ApprovalPage() {
       )}
 
     </main>
+  );
+}
+// Approval page with Suspense boundary
+export default function ApprovalPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="approval-page">
+          <div className="approval-card">
+            <h2>Loading evaluation details...</h2>
+            <p>Please wait while the evaluation is loaded.</p>
+          </div>
+        </main>
+      }
+    >
+      <ApprovalPageContent />
+    </Suspense>
   );
 }

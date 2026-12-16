@@ -260,34 +260,6 @@
   font-weight: 700;
 }
 
-/* Table message */
-
-.home-table-message {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 12px;
-  margin-top: 12px;
-  padding: 12px 14px;
-
-  background-color: #eff6ff;
-  color: #1e3a8a;
-
-  border: 1px solid #bfdbfe;
-  border-radius: 8px;
-
-  font-size: 12px;
-}
-
-.home-table-message button {
-  border: none;
-  background: transparent;
-  color: inherit;
-  font-size: 20px;
-  cursor: pointer;
-}
-
 /* Homepage action buttons */
 
 .home-vpe-table .vms-table-action {

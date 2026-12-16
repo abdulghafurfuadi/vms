@@ -124,7 +124,6 @@ export default function Table({
 
   const [actionFilter, setActionFilter] = useState("");
   const [openFilter, setOpenFilter] = useState<FilterType>(null);
-  const [message, setMessage] = useState("");
 
   const [dropdownPosition, setDropdownPosition] = useState({
     top: 0,
@@ -605,13 +604,14 @@ export default function Table({
                         title="Edit VPE"
                         aria-label={`Edit ${record.poLaNo}`}
                         onClick={() =>
-                          setMessage(
+                          window.alert(
                             `Edit workflow for ${record.poLaNo} coming soon.`
                           )
                         }
                       >
                         <Icon name="edit" />
                       </button>
+
 
                       <button
                         type="button"
@@ -736,21 +736,6 @@ export default function Table({
 
         </div>
             </div>
-
-      {/* Placeholder message */}
-      {message && (
-        <div className="home-table-message" role="status">
-          {message}
-
-          <button
-            type="button"
-            aria-label="Dismiss message"
-            onClick={() => setMessage("")}
-          >
-            ×
-          </button>
-        </div>
-      )}
 
       {/* Floating filter menu */}
       {openFilter &&

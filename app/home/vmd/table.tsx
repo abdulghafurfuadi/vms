@@ -675,17 +675,16 @@ const toggleFilter = (
           <div>
             Showing{" "}
             <strong>
-              {filteredRecords.length === 0
-                ? 0
-                : startIndex + 1}
+              {filteredRecords.length === 0 ? 0 : startIndex + 1}
+              {" – "}
               {Math.min(
                 startIndex + rowsPerPage,
                 filteredRecords.length
               )}
-            </strong>{" "}
-            of <strong>{filteredRecords.length}</strong>
+            </strong>
+            {" "}of{" "}
+            <strong>{filteredRecords.length}</strong>
           </div>
-
           <div className="vms-pagination-buttons">
             <button
               type="button"

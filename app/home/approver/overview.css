@@ -99,22 +99,49 @@
 
 /* Mobile layout */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .approver-overview {
     flex-direction: column;
     align-items: flex-start;
+
     gap: 16px;
+    padding: 20px 0 18px;
+  }
+
+  .approver-overview-text {
+    width: 100%;
+    min-width: 0;
   }
 
   .approver-overview-title {
     font-size: 21px;
+    line-height: 1.3;
   }
 
   .approver-overview-subtitle {
     font-size: 12px;
+    line-height: 1.5;
   }
 
   .approver-export-button {
-    align-self: flex-end;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+
+    padding: 0 14px;
+
+    font-size: 12px;
+  }
+}
+
+/* Small mobile layout */
+
+@media (max-width: 400px) {
+  .approver-overview-title {
+    font-size: 19px;
+  }
+
+  .approver-overview-subtitle {
+    font-size: 11px;
   }
 }

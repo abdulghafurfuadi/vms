@@ -9,6 +9,7 @@ import "./sidebar.css";
 interface SidebarProps {
   isOpen: boolean;
   onExpand: () => void;
+  onNavigate?: () => void;
 }
 
 type MenuKey = "requestor" | "vmd" | "approver";
@@ -95,6 +96,7 @@ function ChevronIcon({ expanded }: { expanded: boolean }) {
 export default function Sidebar({
   isOpen,
   onExpand,
+  onNavigate,
 }: SidebarProps) {
   const pathname = usePathname();
 
@@ -160,14 +162,15 @@ export default function Sidebar({
               {isOpen && isExpanded && (
                 <div className="vms-sidebar-submenu">
                   <Link
-                    href={group.href}
-                    className={`vms-sidebar-sublink ${
-                      isActive
-                        ? "vms-sidebar-sublink-active"
-                        : ""
-                    }`}
-                    aria-current={isActive ? "page" : undefined}
-                  >
+                      href={group.href}
+                      className={`vms-sidebar-sublink ${
+                        isActive
+                          ? "vms-sidebar-sublink-active"
+                          : ""
+                      }`}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={onNavigate}
+                    >
                     {group.title} Dashboard
                   </Link>
                 </div>

@@ -4,6 +4,7 @@ import { Suspense, useState, type ReactNode } from "react";
 
 import Header from "../header/header";
 import Sidebar from "../sidebar/sidebar";
+import Footer from "../footer/footer";
 
 import "./shell.css";
 
@@ -55,7 +56,11 @@ export default function Shell({ children }: ShellProps) {
         </Suspense>
 
         <div className="vms-shell-content">
-          {children}
+          <div className="vms-shell-page">
+            {children}
+          </div>
+
+          <Footer />
         </div>
       </div>
     </div>

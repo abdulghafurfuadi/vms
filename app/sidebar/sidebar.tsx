@@ -28,6 +28,7 @@ const navigationGroups: {
     key: "vmd",
     title: "VMD",
     href: "/home/vmd",
+    
   },
   {
     key: "approver",
@@ -160,21 +161,42 @@ export default function Sidebar({
 
               {/* Dropdown submenu */}
               {isOpen && isExpanded && (
-                <div className="vms-sidebar-submenu">
+              <div className="vms-sidebar-submenu">
+                <Link
+                  href={group.href}
+                  className={`vms-sidebar-sublink ${
+                    pathname === group.href
+                      ? "vms-sidebar-sublink-active"
+                      : ""
+                  }`}
+                  aria-current={
+                    pathname === group.href ? "page" : undefined
+                  }
+                  onClick={onNavigate}
+                >
+                  {group.title} Dashboard
+                </Link>
+
+                {group.key === "vmd" && (
                   <Link
-                      href={group.href}
-                      className={`vms-sidebar-sublink ${
-                        isActive
-                          ? "vms-sidebar-sublink-active"
-                          : ""
-                      }`}
-                      aria-current={isActive ? "page" : undefined}
-                      onClick={onNavigate}
-                    >
-                    {group.title} Dashboard
+                    href="/home/vmd/admin"
+                    className={`vms-sidebar-sublink ${
+                      pathname.startsWith("/home/vmd/admin")
+                        ? "vms-sidebar-sublink-active"
+                        : ""
+                    }`}
+                    aria-current={
+                      pathname.startsWith("/home/vmd/admin")
+                        ? "page"
+                        : undefined
+                    }
+                    onClick={onNavigate}
+                  >
+                    Admin Panel
                   </Link>
-                </div>
-              )}
+                )}
+              </div>
+            )}
             </div>
           );
         })}

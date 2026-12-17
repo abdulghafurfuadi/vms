@@ -26,6 +26,8 @@
 
 .vms-table {
   width: 100%;
+  table-layout: fixed;
+
   border-collapse: collapse;
   text-align: left;
 }
@@ -47,7 +49,9 @@
   letter-spacing: 0.04em;
 
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.4;
   vertical-align: middle;
 }
 
@@ -75,12 +79,18 @@
 /* Table cells */
 
 .vms-table td {
-  padding: 8px 12px;
+  padding: 10px 12px;
 
   color: #1e293b;
 
   font-size: 11.5px;
+  line-height: 1.5;
+
   vertical-align: middle;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
 
   border-bottom: 1px solid #e2e8f0;
 }
@@ -106,7 +116,11 @@
 .vms-table-actions {
   display: inline-flex;
   align-items: center;
+  flex-wrap: nowrap;
+
   gap: 5px;
+
+  white-space: nowrap;
 }
 
 .vms-table-action {
@@ -279,5 +293,201 @@
 
   .vms-rows-selector {
     justify-content: center;
+  }
+}
+
+/* Sort indicators */
+
+.vms-sort-icon {
+  flex-shrink: 0;
+}
+
+.vms-sort-arrow {
+  stroke: rgba(255, 255, 255, 0.45);
+}
+
+.vms-sort-arrow-active {
+  stroke: #facc15;
+}
+
+/* Shared filter indicator */
+
+.vms-table th .vms-filter-active {
+  background: transparent !important;
+  color: #fb923c !important;
+  border: none !important;
+}
+
+/* Remove filter hover background */
+
+.vms-table th .home-vpe-filter-button:hover,
+.vms-table th .vmd-filter-button:hover,
+.vms-table th .approver-filter-button:hover {
+  background: transparent !important;
+}
+
+/* Keep active filter orange on hover */
+
+.vms-table th .vms-filter-active:hover {
+  color: #fb923c !important;
+}
+
+/* Filter icon colour */
+
+.vms-table th .home-vpe-filter-button svg,
+.vms-table th .vmd-filter-button svg,
+.vms-table th .approver-filter-button svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+/* Fill active filter icon */
+
+.vms-table th .vms-filter-active svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+
+/* Animate only the sort icon */
+
+.vms-table th > button .vms-sort-icon:hover {
+  transform: scale(1.15);
+}
+
+/* Change inactive arrows to orange on icon hover */
+
+.vms-table th > button .vms-sort-icon:hover .vms-sort-arrow {
+  stroke: #fb923c;
+}
+
+/* Keep active arrow yellow */
+
+.vms-table th > button .vms-sort-icon:hover .vms-sort-arrow-active {
+  stroke: #facc15;
+}
+
+/* Keep header text white */
+
+.vms-table th > button:hover {
+  color: #ffffff;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .vms-table th > button .vms-sort-icon {
+    transition: none;
+  }
+
+  .vms-table th > button .vms-sort-icon:hover {
+    transform: none;
+  }
+}
+
+/* Sort icon animation */
+
+.vms-table th > button .vms-sort-icon {
+  transform-origin: center;
+
+  transition: transform 0.2s ease;
+}
+
+/* Hover colour */
+
+.vms-table th > button:hover {
+  color: #fb923c;
+}
+
+/* Hover animation */
+
+.vms-table th > button:hover .vms-sort-icon {
+  transform: scale(1.15);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .vms-table th > button,
+  .vms-table th > button .vms-sort-icon {
+    transition: none;
+  }
+
+  .vms-table th > button:hover .vms-sort-icon {
+    transform: none;
+  }
+}
+
+/* Sort arrow hover */
+
+.vms-table th > button:hover .vms-sort-arrow {
+  stroke: #fb923c;
+}
+
+/* Keep sortable header text white */
+
+.vms-table th > button,
+.vms-table th > button:hover,
+.vms-table th > button:focus,
+.vms-table th > button:active {
+  color: #ffffff !important;
+}
+
+/* Sort icon animation */
+
+.vms-table th > button .vms-sort-icon {
+  transition: transform 0.2s ease;
+}
+
+/* Hover only on sort icon */
+
+.vms-table th > button .vms-sort-icon:hover {
+  transform: scale(1.15);
+}
+
+/* Inactive arrow turns orange */
+
+.vms-table th > button .vms-sort-icon:hover .vms-sort-arrow {
+  stroke: #fb923c;
+}
+
+/* Active arrow stays yellow */
+
+.vms-table th > button .vms-sort-icon:hover .vms-sort-arrow-active {
+  stroke: #facc15;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .vms-table th > button .vms-sort-icon {
+    transition: none;
+  }
+
+  .vms-table th > button .vms-sort-icon:hover {
+    transform: none;
+  }
+}
+
+/* Mobile table scrolling */
+
+@media (max-width: 768px) {
+  .vms-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vms-table-container {
+    max-width: 100%;
+  }
+
+  .vms-table-pagination {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+  }
+
+  .vms-pagination-buttons {
+    max-width: 100%;
   }
 }

@@ -19,8 +19,8 @@
   z-index: 900;
 
   transition:
-  width 0.25s ease-in-out,
-  min-width 0.25s ease-in-out;
+    width 0.25s ease-in-out,
+    min-width 0.25s ease-in-out;
 }
 
 /* Expanded sidebar */
@@ -47,9 +47,16 @@
   padding: 20px 10px;
 }
 
-/* Navigation link */
+/* Navigation group */
 
-.vms-sidebar-link {
+.vms-sidebar-group {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Parent menu */
+
+.vms-sidebar-parent {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -60,41 +67,122 @@
   gap: 14px;
   padding: 10px 12px;
 
+  background: transparent;
   color: #475569;
-  text-decoration: none;
 
+  border: none;
   border-radius: 8px;
 
+  font-family: inherit;
   font-size: 12px;
   font-weight: 600;
+
+  text-align: left;
   white-space: nowrap;
 
   box-sizing: border-box;
+  cursor: pointer;
 
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
 }
 
-/* Navigation icons */
+/* Parent icon */
 
-.vms-sidebar-link svg {
+.vms-sidebar-parent > svg:first-child {
   width: 20px;
   height: 20px;
 
   flex-shrink: 0;
 }
 
-/* Hover */
+/* Parent label */
 
-.vms-sidebar-link:hover {
+.vms-sidebar-parent-label {
+  flex: 1;
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  opacity: 1;
+
+  transition: opacity 0.15s ease;
+}
+
+/* Dropdown arrow */
+
+.vms-sidebar-chevron {
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+
+  transition: transform 0.2s ease;
+}
+
+/* Expanded dropdown arrow */
+
+.vms-sidebar-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* Parent hover */
+
+.vms-sidebar-parent:hover {
   background: #eff6ff;
   color: #2b4ba9;
 }
 
-/* Active page */
+/* Active parent */
 
-.vms-sidebar-link-active {
+.vms-sidebar-parent-active {
+  background: #f1f5ff;
+  color: #2b4ba9;
+
+  font-weight: 700;
+}
+
+/* Dropdown submenu */
+
+.vms-sidebar-submenu {
+  padding: 4px 0 6px 34px;
+}
+
+/* Submenu links */
+
+.vms-sidebar-sublink {
+  display: block;
+
+  padding: 10px 12px;
+
+  color: #64748b;
+  text-decoration: none;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Submenu hover */
+
+.vms-sidebar-sublink:hover {
+  background: #eff6ff;
+  color: #2b4ba9;
+}
+
+/* Active submenu */
+
+.vms-sidebar-sublink-active {
   background: #e8efff;
   color: #2b4ba9;
 
@@ -102,16 +190,18 @@
   border-left: 3px solid #00c75c;
 }
 
-/* Navigation labels */
+/* Collapsed labels */
 
-.vms-sidebar-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.vms-sidebar-collapsed .vms-sidebar-parent-label,
+.vms-sidebar-collapsed .vms-sidebar-chevron {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Keyboard focus */
 
-.vms-sidebar-link:focus-visible {
+.vms-sidebar-parent:focus-visible,
+.vms-sidebar-sublink:focus-visible {
   outline: 3px solid #93c5fd;
   outline-offset: 2px;
 }
@@ -135,7 +225,15 @@
   }
 
   .vms-sidebar nav {
-    padding: 16px 6px;
+    padding: 16px 10px;
+  }
+
+  .vms-sidebar-parent {
+    gap: 10px;
+  }
+
+  .vms-sidebar-submenu {
+    padding-left: 30px;
   }
 }
 
@@ -143,40 +241,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .vms-sidebar,
-  .vms-sidebar-link {
+  .vms-sidebar-parent,
+  .vms-sidebar-parent-label,
+  .vms-sidebar-chevron,
+  .vms-sidebar-sublink {
     transition: none;
   }
-}
-
-/* Navigation heading */
-
-.vms-sidebar-heading {
-  padding: 4px 12px 10px;
-
-  color: #64748b;
-
-  font-size: 10px;
-  font-weight: 800;
-
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-/* Navigation label */
-
-.vms-sidebar-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  opacity: 1;
-
-  transition: opacity 0.15s ease;
-}
-
-/* Hide label when collapsed */
-
-.vms-sidebar-collapsed .vms-sidebar-label {
-  opacity: 0;
-  pointer-events: none;
 }

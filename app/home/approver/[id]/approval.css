@@ -413,3 +413,15 @@
     flex-wrap: wrap;
   }
 }
+
+/* Mobile approval actions */
+
+@media (max-width: 600px) {
+  .approval-actions {
+    flex-direction: column;
+  }
+
+  .approval-actions button {
+    width: 100%;
+  }
+}

@@ -29,7 +29,10 @@ export default function Shell({ children }: ShellProps) {
 
       <div className="vms-shell-body">
           <Suspense fallback={null}>
-            <Sidebar isOpen={isMenuOpen} />
+            <Sidebar
+              isOpen={isMenuOpen}
+              onExpand={() => setIsMenuOpen(true)}
+            />
           </Suspense>
 
         <div className="vms-shell-content">

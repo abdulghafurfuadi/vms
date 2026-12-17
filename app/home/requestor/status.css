@@ -48,12 +48,14 @@
   box-shadow: 0 5px 15px rgba(15, 23, 42, 0.12);
 }
 
-/* Selected card */
+/* Selected status card */
 
-.home-status-selected {
-  border: 2px solid #2b4ba9;
+.home-status-card.home-status-selected {
+  border: 1px solid #2b4ba9;
 
-  box-shadow: 0 0 0 2px rgba(43, 75, 169, 0.12);
+  box-shadow:
+    0 0 0 2px rgba(43, 75, 169, 0.12),
+    0 4px 12px rgba(43, 75, 169, 0.15);
 }
 
 /* Status title */

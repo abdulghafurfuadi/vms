@@ -116,19 +116,20 @@
 
 .vms-header-search {
   position: absolute;
-  left: 520px;
+  right: 162px;
   top: 25px;
+  left: auto;
   transform: none;
 
+  width: 490px;
+  max-width: calc(100vw - 700px);
+  height: 38px;
+ 
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-
-  width: min(490px, calc(100vw - 790px));
-  max-width: none;
-  height: 38px;
-
+  
   gap: 8px;
   padding: 0 14px;
 

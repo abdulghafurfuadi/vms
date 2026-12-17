@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 
 import type { VPEStatus } from "../../types/vpe";
 import type { ApproverRecord } from "../../mocks/approver.mock";
+import SortIcon from "../../ui/sort-icon";
 
 import "../../ui/table.css";
 import "./table.css";
@@ -67,15 +68,9 @@ const statusClasses: Record<VPEStatus, string> = {
 function Icon({
   name,
 }: {
-  name: "sort" | "filter" | "eye" | "edit";
+  name: "filter" | "eye" | "edit";
 }) {
   const icons = {
-    sort: (
-      <>
-        <path d="m7 15 5 5 5-5" />
-        <path d="m7 9 5-5 5 5" />
-      </>
-    ),
 
     filter: (
       <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
@@ -412,35 +407,78 @@ export default function ApproverTable({
       <div className="vms-table-container">
         <div className="vms-table-wrapper">
           <table className="vms-table approver-table">
+            <colgroup>
+              <col style={{ width: "150px" }} />
+              <col style={{ width: "300px" }} />
+              <col style={{ width: "220px" }} />
+              <col style={{ width: "180px" }} />
+              <col style={{ width: "200px" }} />
+              <col style={{ width: "130px" }} />
+              <col style={{ width: "120px" }} />
+            </colgroup>
+
             <thead>
               <tr>
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "poLaNo"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("poLaNo")}
                   >
                     PO / LA No.
-                    <Icon name="sort" />
+                    <SortIcon
+                      active={sortKey === "poLaNo"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "description"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("description")}
                   >
                     PO / LA Description
-                    <Icon name="sort" />
+                    <SortIcon
+                      active={sortKey === "description"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "vendor"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("vendor")}
                   >
                     Vendor Name
-                    <Icon name="sort" />
+                    <SortIcon
+                      active={sortKey === "vendor"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
@@ -451,11 +489,14 @@ export default function ApproverTable({
                     <button
                       ref={statusButtonRef}
                       type="button"
-                      className="approver-filter-button"
+                      className={`approver-filter-button ${
+                        selectedStatus !== null || openFilter === "status"
+                          ? "vms-filter-active"
+                          : ""
+                      }`}
                       aria-label="Filter VPE status"
-                      aria-expanded={
-                        openFilter === "status"
-                      }
+                      aria-expanded={openFilter === "status"}
+                      aria-haspopup="true"
                       onClick={(event) =>
                         toggleFilter(
                           "status",
@@ -475,11 +516,14 @@ export default function ApproverTable({
                     <button
                       ref={actionButtonRef}
                       type="button"
-                      className="approver-filter-button"
+                      className={`approver-filter-button ${
+                        actionFilter !== "" || openFilter === "action"
+                          ? "vms-filter-active"
+                          : ""
+                      }`}
                       aria-label="Filter pending action"
-                      aria-expanded={
-                        openFilter === "action"
-                      }
+                      aria-expanded={openFilter === "action"}
+                      aria-haspopup="true"
                       onClick={(event) =>
                         toggleFilter(
                           "action",
@@ -492,13 +536,24 @@ export default function ApproverTable({
                   </div>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "score"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("score")}
                   >
                     Score
-                    <Icon name="sort" />
+                    <SortIcon
+                      active={sortKey === "score"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
@@ -688,7 +743,7 @@ export default function ApproverTable({
               )
             )}
 
-            <button
+                        <button
               type="button"
               disabled={currentPage === totalPages}
               onClick={() =>
@@ -698,6 +753,33 @@ export default function ApproverTable({
               Next ›
             </button>
           </div>
+
+          {/* Rows per page */}
+          <label className="vms-rows-selector">
+            Rows per page:
+
+            <select
+              value={rowsPerPage}
+              onChange={(event) => {
+                setRowsPerPage(
+                  Number(event.target.value) as
+                    | 10
+                    | 15
+                    | 25
+                    | 50
+                );
+
+                setPage(1);
+              }}
+            >
+              {[10, 15, 25, 50].map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
+          </label>
+
         </div>
       </div>
 

@@ -1,47 +1,58 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+
 import "./sidebar.css";
 
 interface SidebarProps {
   isOpen: boolean;
+  onExpand: () => void;
 }
 
-const navigationItems = [
+type MenuKey = "requestor" | "vmd" | "approver";
+
+const navigationGroups: {
+  key: MenuKey;
+  title: string;
+  href: string;
+}[] = [
   {
-    label: "Requestor Dashboard",
+    key: "requestor",
+    title: "Requestor",
     href: "/home/requestor",
-    icon: "home",
   },
   {
-    label: "VMD Dashboard",
+    key: "vmd",
+    title: "VMD",
     href: "/home/vmd",
-    icon: "dashboard",
   },
   {
-    label: "Approver Dashboard",
+    key: "approver",
+    title: "Approver",
     href: "/home/approver",
-    icon: "approval",
   },
 ];
 
 // Navigation icons
-function NavigationIcon({ name }: { name: string }) {
-  if (name === "home") {
+function NavigationIcon({ name }: { name: MenuKey }) {
+  if (name === "requestor") {
     return (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z" />
-        <path d="M9 21v-7h6v7" />
+        strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
+        aria-hidden="true">
+        <path d="M4 4h16v16H4z" />
+        <path d="M8 9h8M8 13h8M8 17h5" />
       </svg>
     );
   }
 
-  if (name === "dashboard") {
+  if (name === "vmd") {
     return (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
+        aria-hidden="true">
         <rect x="3" y="3" width="7" height="7" rx="1" />
         <rect x="14" y="3" width="7" height="7" rx="1" />
         <rect x="3" y="14" width="7" height="7" rx="1" />
@@ -52,49 +63,116 @@ function NavigationIcon({ name }: { name: string }) {
 
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
+      aria-hidden="true">
       <path d="M9 12l2 2 4-4" />
       <rect x="4" y="3" width="16" height="18" rx="2" />
     </svg>
   );
 }
 
+// Dropdown arrow
+function ChevronIcon({ expanded }: { expanded: boolean }) {
+  return (
+    <svg
+      className={`vms-sidebar-chevron ${
+        expanded ? "vms-sidebar-chevron-open" : ""
+      }`}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 // Shared sidebar
-export default function Sidebar({ isOpen }: SidebarProps) {
+export default function Sidebar({
+  isOpen,
+  onExpand,
+}: SidebarProps) {
   const pathname = usePathname();
+
+  const [expandedGroup, setExpandedGroup] =
+    useState<MenuKey | null>(null);
+
+  // Toggle dropdown group
+  const toggleGroup = (group: MenuKey) => {
+    if (!isOpen) {
+      onExpand();
+      setExpandedGroup(group);
+      return;
+    }
+
+    setExpandedGroup((previous) =>
+      previous === group ? null : group
+    );
+  };
 
   return (
     <aside
       id="vms-navigation"
       className={`vms-sidebar ${
-        isOpen ? "vms-sidebar-expanded" : "vms-sidebar-collapsed"
+        isOpen
+          ? "vms-sidebar-expanded"
+          : "vms-sidebar-collapsed"
       }`}
     >
       <nav aria-label="Main navigation">
+        {navigationGroups.map((group) => {
+          const isExpanded = expandedGroup === group.key;
 
-        {navigationItems.map((item) => {
           const isActive =
-            pathname === item.href ||
-            (item.href !== "/home" &&
-              pathname.startsWith(`${item.href}/`));
+            pathname === group.href ||
+            pathname.startsWith(`${group.href}/`);
 
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`vms-sidebar-link ${
-                isActive ? "vms-sidebar-link-active" : ""
-              }`}
-              title={!isOpen ? item.label : undefined}
-              aria-label={item.label}
-              aria-current={isActive ? "page" : undefined}
+            <div
+              key={group.key}
+              className="vms-sidebar-group"
             >
-              <NavigationIcon name={item.icon} />
+              {/* Parent menu */}
+              <button
+                type="button"
+                className={`vms-sidebar-parent ${
+                  isActive ? "vms-sidebar-parent-active" : ""
+                }`}
+                onClick={() => toggleGroup(group.key)}
+                aria-expanded={isOpen && isExpanded}
+                aria-label={group.title}
+                title={!isOpen ? group.title : undefined}
+              >
+                <NavigationIcon name={group.key} />
 
-              <span className="vms-sidebar-label">
-                {item.label}
-              </span>
-            </Link>
+                <span className="vms-sidebar-parent-label">
+                  {group.title}
+                </span>
+
+                <ChevronIcon expanded={isExpanded} />
+              </button>
+
+              {/* Dropdown submenu */}
+              {isOpen && isExpanded && (
+                <div className="vms-sidebar-submenu">
+                  <Link
+                    href={group.href}
+                    className={`vms-sidebar-sublink ${
+                      isActive
+                        ? "vms-sidebar-sublink-active"
+                        : ""
+                    }`}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {group.title} Dashboard
+                  </Link>
+                </div>
+              )}
+            </div>
           );
         })}
       </nav>

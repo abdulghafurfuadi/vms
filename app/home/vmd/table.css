@@ -8,9 +8,9 @@
 /* VMD table sizing */
 
 .vmd-table {
-  width: 100%;
-  min-width: 1450px;
-  table-layout: auto;
+  width: 1625px;
+  min-width: 1625px;
+  table-layout: fixed;
 }
 
 /* Compact VMD headers */
@@ -25,7 +25,59 @@
 .vmd-table td {
   padding: 9px 8px;
   font-size: 10.5px;
-  line-height: 1.4;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Single-line table headers */
+
+.vmd-table th {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sort buttons */
+
+.vmd-table th > button {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+  gap: 5px;
+
+  white-space: nowrap;
+  overflow: hidden;
+
+  text-align: left;
+}
+
+/* Sort icons */
+
+.vmd-table th > button svg {
+  flex-shrink: 0;
+}
+
+/* Filter headers */
+
+.vmd-filter-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+
+  max-width: 100%;
+  gap: 5px;
+
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Filter buttons */
+
+.vmd-filter-header .vmd-filter-button {
+  flex-shrink: 0;
 }
 
 /* PO / LA number */
@@ -38,6 +90,10 @@
 /* Description link */
 
 .vmd-description-link {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+
   padding: 0;
 
   background: transparent;
@@ -45,12 +101,18 @@
 
   border: none;
 
+  font-family: inherit;
   font-size: inherit;
   font-weight: 600;
 
   text-align: left;
   text-decoration: underline;
   text-underline-offset: 2px;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.5;
 
   cursor: pointer;
 }
@@ -76,7 +138,9 @@
   font-weight: 700;
   line-height: 1.3;
 
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 /* Pending action */
@@ -94,12 +158,16 @@
   font-size: 10px;
   font-weight: 700;
   line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .vmd-pending-action span {
   color: #64748b;
   font-size: 9px;
   line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Score */
@@ -181,13 +249,7 @@
   }
 }
 
-/* Filter headers */
-
-.vmd-filter-header {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
+/* Filter button */
 
 .vmd-table th .vmd-filter-button {
   display: inline-flex;
@@ -196,6 +258,7 @@
 
   width: 22px;
   height: 22px;
+  flex-shrink: 0;
 
   padding: 0;
 
@@ -206,10 +269,43 @@
   border-radius: 4px;
 
   cursor: pointer;
+
+  transition: color 0.2s ease;
 }
 
+/* Filter icon */
+
+.vmd-table th .vmd-filter-button svg {
+  fill: none;
+  stroke: currentColor;
+
+  transition:
+    transform 0.2s ease,
+    fill 0.2s ease,
+    stroke 0.2s ease;
+}
+
+/* Filter hover */
+
 .vmd-table th .vmd-filter-button:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #fb923c;
+}
+
+.vmd-table th .vmd-filter-button:hover svg {
+  transform: scale(1.15);
+}
+
+/* Active filter */
+
+.vmd-table th .vmd-filter-button.vmd-filter-active {
+  background: transparent;
+  color: #fb923c;
+}
+
+.vmd-table th .vmd-filter-button.vmd-filter-active svg {
+  fill: #fb923c;
+  stroke: #fb923c;
 }
 
 /* Department toolbar */
@@ -243,6 +339,21 @@
   font-weight: 600;
 
   cursor: pointer;
+}
+
+/* Keep filter labels and icons together */
+
+.vmd-filter-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.vmd-table th > button svg {
+  flex-shrink: 0;
 }
 
 /* Floating dropdown */
@@ -298,7 +409,11 @@
   font-weight: 700;
 }
 
-/* VMD status badge colours */
+/* status badge colours */
+
+.vmd-status-badge {
+  min-width: 0;
+}
 
 .vmd-badge-not-started {
   background-color: #f1f5f9;
@@ -336,10 +451,18 @@
   border-color: #a7f3d0;
 }
 
-/* Active table filter */
+/* Active filter indicator */
+
 .vmd-table th .vmd-filter-button.vmd-filter-active {
-  background-color: rgba(255, 255, 255, 0.25);
-  border-radius: 4px;
+  background: transparent;
+  color: #fb923c;
+}
+
+/* Fill the active filter icon */
+
+.vmd-table th .vmd-filter-button.vmd-filter-active svg {
+  fill: #fb923c;
+  stroke: #fb923c;
 }
 
 .vmd-department-button.vmd-filter-active {
@@ -347,44 +470,37 @@
   border-color: #2b4ba9;
 }
 
-/* VPE status column */
-
-.vmd-table th:nth-child(4),
-.vmd-table td:nth-child(4) {
-  min-width: 165px;
-  width: 165px;
-
-  padding-left: 8px;
-  padding-right: 8px;
-}
-
-/* Pending action column */
-
-.vmd-table th:nth-child(5),
-.vmd-table td:nth-child(5) {
-  min-width: 155px;
-
-  padding-left: 8px;
-  padding-right: 8px;
-}
-
-/* PIC columns */
-
-.vmd-table th:nth-child(6),
-.vmd-table td:nth-child(6),
-.vmd-table th:nth-child(7),
-.vmd-table td:nth-child(7),
-.vmd-table th:nth-child(8),
-.vmd-table td:nth-child(8),
-.vmd-table th:nth-child(9),
-.vmd-table td:nth-child(9) {
-  min-width: 115px;
-}
-
-/* Prevent overlapping */
+/* Table cell alignment */
 
 .vmd-table th,
 .vmd-table td {
   box-sizing: border-box;
   vertical-align: middle;
+  line-height: 1.5;
+}
+
+/* Default filter icon */
+
+.vmd-table th .vmd-filter-button svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+/* Active filter hover */
+
+.vmd-table th .vmd-filter-button.vmd-filter-active:hover svg {
+  transform: scale(1.15);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .vmd-table th .vmd-filter-button,
+  .vmd-table th .vmd-filter-button svg {
+    transition: none;
+  }
+
+  .vmd-table th .vmd-filter-button:hover svg {
+    transform: none;
+  }
 }

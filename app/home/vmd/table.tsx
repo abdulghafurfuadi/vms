@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 
 import type { VMDRecord } from "../../types/vmd";
 import type { VPEStatus } from "../../types/vpe";
+import SortIcon from "../../ui/sort-icon";
 
 import "../../ui/table.css";
 import "./table.css";
@@ -40,26 +41,6 @@ function getGrade(score: number) {
   if (score >= 40) return "D";
 
   return "E";
-}
-
-// Sort icon
-function SortIcon() {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m7 15 5 5 5-5" />
-      <path d="m7 9 5-5 5 5" />
-    </svg>
-  );
 }
 
 // View icon
@@ -163,6 +144,7 @@ export default function VMDTable({
     }
 
     setPage(1);
+    setOpenFilter(null);
   };
   
   // Filter and sort records
@@ -333,7 +315,10 @@ const toggleFilter = (
             ref={departmentButtonRef}
             type="button"
             className={`vmd-department-button ${
-            departmentFilter ? "vmd-filter-active" : ""}`}
+              departmentFilter !== "" || openFilter === "department"
+                ? "vmd-filter-active"
+                : ""
+            }`}
             aria-label="Filter by department"
             aria-expanded={openFilter === "department"}
             onClick={(event) =>
@@ -348,47 +333,81 @@ const toggleFilter = (
         <div className="vms-table-wrapper">
           <table className="vms-table vmd-table">
             <colgroup>
-            <col style={{ width: "108px" }} />
-            <col style={{ width: "130px" }} />
-            <col style={{ width: "116px" }} />
-            <col style={{ width: "144px" }} />
-            <col style={{ width: "124px" }} />
-            <col style={{ width: "86px" }} />
-            <col style={{ width: "92px" }} />
-            <col style={{ width: "88px" }} />
-            <col style={{ width: "94px" }} />
-            <col style={{ width: "82px" }} />
-            <col style={{ width: "52px" }} />
-          </colgroup>
+              <col style={{ width: "145px" }} />
+              <col style={{ width: "230px" }} />
+              <col style={{ width: "150px" }} />
+              <col style={{ width: "165px" }} />
+              <col style={{ width: "175px" }} />
+              <col style={{ width: "115px" }} />
+              <col style={{ width: "180px" }} />
+              <col style={{ width: "115px" }} />
+              <col style={{ width: "175px" }} />
+              <col style={{ width: "95px" }} />
+              <col style={{ width: "80px" }} />
+            </colgroup>
+
             <thead>
               <tr>
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "poLaNo"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("poLaNo")}
                   >
                     PO / LA No.
-                    <SortIcon />
+                    <SortIcon
+                      active={sortKey === "poLaNo"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "description"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("description")}
                   >
                     PO / LA Description
-                    <SortIcon />
+                    <SortIcon
+                      active={sortKey === "description"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "vendor"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("vendor")}
                   >
                     Vendor Name
-                    <SortIcon />
+                    <SortIcon
+                      active={sortKey === "vendor"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
@@ -399,9 +418,14 @@ const toggleFilter = (
                     <button
                     ref={statusButtonRef}
                     type="button"
-                    className="vmd-filter-button"
+                    className={`vmd-filter-button ${
+                      selectedStatus !== null || openFilter === "status"
+                        ? "vmd-filter-active"
+                        : ""
+                    }`}
                     aria-label="Filter VPE status"
                     aria-expanded={openFilter === "status"}
+                    aria-haspopup="true"
                     onClick={(event) =>
                         toggleFilter("status", event.currentTarget)
                     }
@@ -419,7 +443,10 @@ const toggleFilter = (
                     ref={actionButtonRef}
                     type="button"
                     className={`vmd-filter-button ${
-                    actionFilter ? "vmd-filter-active" : ""}`}
+                      actionFilter !== "" || openFilter === "action"
+                        ? "vmd-filter-active"
+                        : ""
+                    }`}
                     aria-label="Filter pending action"
                     aria-expanded={openFilter === "action"}
                     onClick={(event) =>
@@ -431,17 +458,36 @@ const toggleFilter = (
                 </div>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "requestor"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("requestor")}
                   >
                     Requestor
-                    <SortIcon />
+                    <SortIcon
+                      active={sortKey === "requestor"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "requestorApprover"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() =>
@@ -449,21 +495,43 @@ const toggleFilter = (
                     }
                   >
                     Requestor Approver
-                    <SortIcon />
+                    <SortIcon
+                      active={sortKey === "requestorApprover"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "pdCmd"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("pdCmd")}
                   >
                     PD / CMD
-                    <SortIcon />
+                    <SortIcon
+                      active={sortKey === "pdCmd"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "pdCmdApprover"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() =>
@@ -471,17 +539,31 @@ const toggleFilter = (
                     }
                   >
                     PD/CMD Approver
-                    <SortIcon />
+                    <SortIcon
+                      active={sortKey === "pdCmdApprover"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "score"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("score")}
                   >
                     Score
-                    <SortIcon />
+                    <SortIcon
+                      active={sortKey === "score"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
@@ -596,7 +678,6 @@ const toggleFilter = (
               {filteredRecords.length === 0
                 ? 0
                 : startIndex + 1}
-              –
               {Math.min(
                 startIndex + rowsPerPage,
                 filteredRecords.length

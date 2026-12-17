@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import type { VPE, VPEStatus } from "../../types/vpe";
+import SortIcon from "../../ui/sort-icon";
 
 import "../../ui/table.css";
 import "./table.css";
@@ -34,12 +35,6 @@ function getGrade(score: number): Grade {
 // Table icons
 function Icon({ name }: { name: string }) {
   const icons: Record<string, React.ReactNode> = {
-    sort: (
-      <>
-        <path d="m7 15 5 5 5-5" />
-        <path d="m7 9 5-5 5 5" />
-      </>
-    ),
 
     filter: (
       <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
@@ -88,13 +83,6 @@ function Icon({ name }: { name: string }) {
     </svg>
   );
 }
-// Homepage status filter options
-const homeStatusOptions: VPEStatus[] = [
-  "Not Started",
-  "In Progress",
-  "Pending Approval",
-  "Return for Amendment",
-];
 
 // VPE status badge colours
 const statusClasses: Record<VPEStatus, string> = {
@@ -454,30 +442,66 @@ export default function Table({
           <table className="vms-table home-vpe-table">
             <thead>
               <tr>
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "poLaNo"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("poLaNo")}
                   >
-                    PO / LA No. <Icon name="sort" />
+                    PO / LA No.
+                    <SortIcon
+                      active={sortKey === "poLaNo"}
+                      direction={sortDirection}
+                    />
                   </button>
+        
                 </th>
-
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "description"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("description")}
                   >
-                    PO / LA Description <Icon name="sort" />
+                    PO / LA Description 
+                    <SortIcon
+                        active={sortKey === "description"}
+                        direction={sortDirection}
+                      />
                   </button>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "vendor"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("vendor")}
                   >
-                    Vendor Name <Icon name="sort" />
+                    Vendor Name 
+                    <SortIcon
+                      active={sortKey === "vendor"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
@@ -488,9 +512,14 @@ export default function Table({
                     <button
                       ref={statusButtonRef}
                       type="button"
-                      className="home-vpe-filter-button"
+                      className={`home-vpe-filter-button ${
+                        selectedStatus !== null || openFilter === "status"
+                          ? "vms-filter-active"
+                          : ""
+                      }`}
                       aria-label="Filter VPE status"
                       aria-expanded={openFilter === "status"}
+                      aria-haspopup="true"
                       onClick={(event) =>
                         toggleFilter("status", event.currentTarget)
                       }
@@ -507,9 +536,14 @@ export default function Table({
                     <button
                       ref={actionButtonRef}
                       type="button"
-                      className="home-vpe-filter-button"
+                      className={`home-vpe-filter-button ${
+                        actionFilter !== "" || openFilter === "action"
+                          ? "vms-filter-active"
+                          : ""
+                      }`}
                       aria-label="Filter pending action"
                       aria-expanded={openFilter === "action"}
+                      aria-haspopup="true"
                       onClick={(event) =>
                         toggleFilter("action", event.currentTarget)
                       }
@@ -519,12 +553,24 @@ export default function Table({
                   </div>
                 </th>
 
-                <th>
+                <th
+                  aria-sort={
+                    sortKey === "score"
+                      ? sortDirection === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleSort("score")}
                   >
-                    Score <Icon name="sort" />
+                    Score 
+                    <SortIcon
+                      active={sortKey === "score"}
+                      direction={sortDirection}
+                    />
                   </button>
                 </th>
 
@@ -618,8 +664,8 @@ export default function Table({
                         className={`vms-table-action ${
                           record.notificationsEnabled ? "active" : ""
                         }`}
-                        title="Toggle notifications"
-                        aria-label={`Toggle notifications for ${record.poLaNo}`}
+                        title="Send Reminder"
+                        aria-label={`Send Reminder for ${record.poLaNo}`}
                         aria-pressed={record.notificationsEnabled}
                         onClick={() =>
                           onUpdateVPE(record.id, {
